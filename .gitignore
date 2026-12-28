@@ -1,0 +1,4 @@
+out/
+__pycache__/
+/videos/*
+!/videos/vasa-1628.mp4
