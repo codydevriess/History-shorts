@@ -6,17 +6,17 @@
 - 2026-12-29 | lake_peigneur_1980 | Lake Peigneur, the lake that drained into a mine | youtube NOT UPLOADED YET (Windsor limit: 1 upload a day)
 - 2026-12-30 | emu_war_1932 | The Great Emu War, army versus birds | youtube JbY2HE2K7qQ
 - 2026-12-30 | pisa_1173 | The Leaning Tower of Pisa, saved by a long break | youtube NOT UPLOADED YET (Windsor limit: 1 upload a day)
+- 2026-12-31 | exploding_whale_1970 | Oregon's exploding whale | youtube eflx6CuU_QQ
+- 2026-12-31 | great_stink_1858 | The Great Stink of London | youtube NOT UPLOADED YET (Windsor limit: 1 upload a day)
 
 ## Ideas (check the facts first; skip anything that turns out to be a myth, or make the myth the story)
-- Oregon's exploding whale, 1970
 - The 1904 Olympic marathon, St. Louis
 - Tacoma Narrows Bridge, 1940
 - Mars Climate Orbiter: the metric mix-up, 1999
-- The Kettle War, 1784
+- The Kettle War, 1784 (checked 2026-12-31: "one single shot" is contradicted by a VLIZ source; only usable as a myth story)
 - Sweden switches sides of the road overnight, 1967
 - Switzerland accidentally walks into Liechtenstein, 2007
 - Balloonfest, Cleveland 1986
-- The Great Stink of London, 1858
 - The dancing plague of Strasbourg, 1518
 - Napoleon and the rabbits (check: anecdote)
 - The Darien scheme
