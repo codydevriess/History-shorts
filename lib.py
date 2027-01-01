@@ -96,3 +96,70 @@ def tag(c,s,x,y,k,size=64,bg=RED,fg='#ffffff'):
     rect(c,-w/2-34,-size*.78,w+68,size*1.5,bg,7); text(c,s,0,size*.3,size,fg); c.restore()
 def cam(c,z,x=540,y=800): c.translate(x,y); c.scale(z,z); c.translate(-x,-y)
 
+# --- general shapes, cars and side-view runner (added 2027-01-01) ---
+def stroke(c,pts,h,w,a=1):
+    c.new_path(); c.move_to(*pts[0]); [c.line_to(*p) for p in pts[1:]]; col(c,h,a); c.set_line_width(w); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_join(cairo.LINE_JOIN_ROUND); c.stroke()
+def shape(c,h,line=7): col(c,h); c.fill_preserve(); col(c,NAVY); c.set_line_width(line); c.set_line_join(cairo.LINE_JOIN_ROUND); c.stroke()
+def ell(c,x,y,rx,ry,h,line=7,a=1):
+    c.save(); c.translate(x,y); c.scale(rx,ry); c.new_path(); c.arc(0,0,1,0,2*pi); c.restore(); col(c,h,a)
+    if line: c.fill_preserve(); col(c,NAVY); c.set_line_width(line); c.stroke()
+    else: c.fill()
+def rrect(c,x,y,w,h,r,f,line=7):
+    c.new_path(); c.arc(x+w-r,y+r,r,-pi/2,0); c.arc(x+w-r,y+h-r,r,0,pi/2); c.arc(x+r,y+h-r,r,pi/2,pi); c.arc(x+r,y+r,r,pi,1.5*pi); c.close_path()
+    if line: shape(c,f,line)
+    else: col(c,f); c.fill()
+def puff(c,x,y,r,h,a=1,line=0):
+    for dx,dy,q in((-.9,.15,.6),(0,-.2,.85),(.85,.1,.65),(.1,.35,.7)): circ(c,x+dx*r,y+dy*r,q*r,h,line,a)
+def car_top(c,x,y,s,h,rot=0,driver=1):
+    "car from above, rot=0 drives up; driver sits on the LEFT of the car"
+    c.save(); c.translate(x,y); c.rotate(rot); c.scale(s,s)
+    for d in(-1,1):
+        for q in(-75,70): rrect(c,d*60-12,q-24,24,48,8,NAVY,0)
+    rrect(c,-60,-125,120,250,36,h); rrect(c,-46,-58,92,46,12,'#bfe3ea',5); rrect(c,-44,72,88,28,10,'#bfe3ea',5); rrect(c,-46,-8,92,76,10,h,5)
+    for d in(-1,1): circ(c,d*40,-112,11,'#ffe9a8',4)
+    if driver: circ(c,-23,-22,17,'#f3c49b',5); ell(c,-23,-50,18,7,NAVY,0)
+    c.restore()
+def car_side(c,x,y,s,h,t=0,v=1,face=1,mood=0):
+    "round 1960s car from the side, y = road; mood 1 = nervous driver"
+    c.save(); c.translate(x,y); c.scale(s*face,s)
+    c.new_path(); c.move_to(-235,-50); c.curve_to(-245,-130,-200,-150,-150,-155); c.curve_to(-110,-245,-60,-262,10,-262); c.curve_to(80,-262,110,-215,140,-160); c.curve_to(215,-150,245,-130,240,-50); c.close_path(); shape(c,h,9)
+    c.new_path(); c.move_to(-118,-155); c.curve_to(-92,-220,-60,-238,-15,-238); c.line_to(-15,-155); c.close_path(); shape(c,'#bfe3ea',6)
+    c.new_path(); c.move_to(5,-155); c.line_to(5,-238); c.curve_to(60,-238,88,-205,112,-155); c.close_path(); shape(c,'#bfe3ea',6)
+    circ(c,46,-186,29,'#f3c49b',5)
+    if mood: circ(c,52,-190,12,'#ffffff',4); circ(c,55,-190,4,NAVY); ell(c,58,-168,6,5,NAVY,0)
+    else: circ(c,56,-190,5,NAVY); stroke(c,[(50,-172),(62,-175)],NAVY,5)
+    stroke(c,[(-5,-148),(-5,-62)],NAVY,5); stroke(c,[(15,-125),(42,-125)],NAVY,7); circ(c,222,-105,17,'#ffe9a8',5); rect(c,-248,-66,500,16,'#c9d0d4',5)
+    for d in(-145,145):
+        circ(c,d,-38,46,NAVY); circ(c,d,-38,23,'#c9d0d4'); a=t*8*v; stroke(c,[(d-16*cos(a),-38-16*sin(a)),(d+16*cos(a),-38+16*sin(a))],NAVY,6)
+    c.restore()
+def jog(c,x,y,s,shirt,ph,run_=1,pants='#ffffff',long_=0,lean=.1,face=1,hat=None,mood=0,num=None,skin='#f3c49b',wave=0,hair='#4a2f22',shoe=NAVY):
+    "side-view runner facing right, y = feet; mood 0 happy, 1 exhausted, 2 grin; wave 0..1 raises the front arm"
+    c.save(); c.translate(x,y-abs(sin(ph))*16*s*run_); c.scale(s*face,s); c.rotate(lean)
+    def leg(p):
+        a=.75*sin(p)*run_; b=a-(.25+.95*max(0,cos(p)))*run_ if run_ else 0
+        k=(70*sin(a),-120+62*cos(a)); f=(k[0]+66*sin(b),k[1]+62*cos(b)); return k,f
+    def L(p,sh):
+        k,f=leg(p); stroke(c,[(0,-122),k,f],NAVY,36); stroke(c,[(0,-122),k,f],pants if long_ else sh,24); stroke(c,[f,(f[0]+20,f[1]+2)],shoe,24); stroke(c,[(0,-122),(k[0]*.7,-122+(k[1]+122)*.7)],pants,28)
+    def A(p,sh,up=0):
+        a=-.9*sin(p)*run_; e=(46*sin(a),-206+46*cos(a)); h=(e[0]+44*cos(a*.6),e[1]-8-16*sin(a))
+        if up: e=(44,-232); h=(62+14*sin(ph*1.3),-292)
+        stroke(c,[(0,-210),e,h],NAVY,31); stroke(c,[(0,-210),e,h],sh,19)
+    A(ph+pi,'#dca77e' if skin=='#f3c49b' else skin); L(ph+pi,'#dca77e' if skin=='#f3c49b' else skin)
+    L(ph,skin); rrect(c,-36,-236,72,124,26,shirt,7)
+    if num: text(c,num,0,-158,40,NAVY)
+    hx,hy=12,-286+(10 if mood==1 else 0)
+    circ(c,hx,hy,52,skin,7); c.new_path(); c.arc(hx,hy,49,pi*.92,pi*1.72); c.close_path(); col(c,hair); c.fill()
+    if mood==1: stroke(c,[(hx+20,hy-6),(hx+34,hy-2)],NAVY,7); ell(c,hx+30,hy+24,10,12,'#8a2f2f',4)
+    else: circ(c,hx+26,hy-4,7,NAVY); c.new_path(); c.arc(hx+26,hy+12,15,.1,pi*.75); col(c,NAVY); c.set_line_width(6); c.stroke()
+    if hat=='flat': c.new_path(); c.arc(hx-4,hy-20,50,pi,2*pi); c.line_to(hx+78,hy-18); c.close_path(); shape(c,'#6b5a34',6)
+    if hat=='wreath':
+        for k in range(7): a=pi+.1+k*pi/7; ell(c,hx+52*cos(a),hy+50*sin(a),17,11,'#4a9a57',4)
+    A(ph,skin,wave); c.restore()
+def old_car(c,x,y,s,h,t=0,v=1,face=1):
+    "open automobile of about 1904, y = road; seat is near (-60,-150)"
+    c.save(); c.translate(x,y); c.scale(s*face,s)
+    poly(c,[(-235,-85),(-235,-215),(-205,-215),(-190,-125),(20,-125),(45,-85),(45,-165),(205,-165),(225,-85),(225,-65),(-235,-65)],h,1,8)
+    rect(c,-180,-150,150,28,'#6b3720',6); stroke(c,[(60,-165),(5,-232)],NAVY,10); stroke(c,[(-22,-212),(30,-255)],NAVY,13); circ(c,232,-135,20,GOLD,6)
+    for d in(-145,150):
+        circ(c,d,-58,58,NAVY); circ(c,d,-58,44,CREAM); [stroke(c,[(d,-58),(d+42*cos(t*7*v+k*pi/4),-58+42*sin(t*7*v+k*pi/4))],WOOD,6) for k in range(8)]; circ(c,d,-58,11,NAVY)
+    c.restore()
