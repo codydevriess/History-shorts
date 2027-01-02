@@ -152,6 +152,7 @@ def jog(c,x,y,s,shirt,ph,run_=1,pants='#ffffff',long_=0,lean=.1,face=1,hat=None,
     if mood==1: stroke(c,[(hx+20,hy-6),(hx+34,hy-2)],NAVY,7); ell(c,hx+30,hy+24,10,12,'#8a2f2f',4)
     else: circ(c,hx+26,hy-4,7,NAVY); c.new_path(); c.arc(hx+26,hy+12,15,.1,pi*.75); col(c,NAVY); c.set_line_width(6); c.stroke()
     if hat=='flat': c.new_path(); c.arc(hx-4,hy-20,50,pi,2*pi); c.line_to(hx+78,hy-18); c.close_path(); shape(c,'#6b5a34',6)
+    if hat=='helm': c.new_path(); c.arc(hx,hy-10,58,pi,2*pi); c.line_to(hx+70,hy-2); c.line_to(hx-66,hy+6); c.close_path(); shape(c,'#55683f',6)
     if hat=='wreath':
         for k in range(7): a=pi+.1+k*pi/7; ell(c,hx+52*cos(a),hy+50*sin(a),17,11,'#4a9a57',4)
     A(ph,skin,wave); c.restore()

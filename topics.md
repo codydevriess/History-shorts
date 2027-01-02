@@ -10,15 +10,19 @@
 - 2026-12-31 | great_stink_1858 | The Great Stink of London | youtube NOT UPLOADED YET (Windsor limit: 1 upload a day)
 - 2027-01-01 | olympic_marathon_1904 | The 1904 Olympic marathon, St. Louis | youtube hHkW2wZ-at8
 - 2027-01-01 | sweden_hday_1967 | Sweden switches sides of the road, 1967 | youtube NOT UPLOADED YET (Windsor limit: 1 upload a day)
+- 2027-01-02 | liechtenstein_2007 | Switzerland walks into Liechtenstein by accident, 2007 | youtube cFfiEIpNYtM
+- 2027-01-02 | mars_orbiter_1999 | Mars Climate Orbiter, the unit mix-up, 1999 | youtube NOT UPLOADED YET (Windsor limit: 5 uploads a week, resets Monday midnight Pacific)
 
 ## Ideas (check the facts first; skip anything that turns out to be a myth, or make the myth the story)
 - Tacoma Narrows Bridge, 1940
-- Mars Climate Orbiter: the metric mix-up, 1999
 - The Kettle War, 1784 (checked 2026-12-31: "one single shot" is contradicted by a VLIZ source; only usable as a myth story)
-- Switzerland accidentally walks into Liechtenstein, 2007
 - Balloonfest, Cleveland 1986
 - The dancing plague of Strasbourg, 1518
 - Napoleon and the rabbits (check: anecdote)
 - The Darien scheme
 - Tulip mania: what really happened
 - The year without a summer, 1816
+- The pig that almost started a war, San Juan Island 1859
+- The Cardiff Giant hoax, 1869
+- London's Crystal Palace, and how it was designed from a water lily, 1851 (check the lily claim)
+- Ravenser Odd, the English town that the sea took, 14th century
